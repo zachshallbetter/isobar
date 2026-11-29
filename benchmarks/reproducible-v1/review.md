@@ -4,6 +4,23 @@ Proposed against `main` at `487dd97`. The plan, source and corpus locks, and
 corpus generator are ready for review. The work below covers benchmark capture,
 verification, analysis, and publication.
 
+The [evidence record](evidence.md) lists checks already run and the current
+verification gaps. The [methodology](methodology.md) defines the proposed
+full matrix and reporting criteria.
+
+## Implementation order
+
+1. Review the locked corpus and build recipes, then add configurable codec
+   levels and timed decode with focused timing and reconstruction checks.
+2. Implement schedule capture and independent replay together. Exercise a
+   small matrix with both readers, including interruption, missing slots,
+   changed artifacts, and preserved pilot compatibility.
+3. Calibrate the interval procedure while the runner is being developed.
+   Freeze the report estimands, fixed stopping rule, and host procedure before
+   collecting full-run measurements.
+4. Reproduce on both native targets, verify complete scope and qualifiers,
+   and publish the comparative report with the retained evidence.
+
 | Draft ticket | Acceptance |
 | --- | --- |
 | Lock the suite and corpus | A clean checkout generates the 108 files offline and verifies every locked length and digest. The suite identifies native host targets, codec levels, and exact build sources. |

@@ -6,6 +6,12 @@ configurations, and two native host targets. The corresponding single-input
 [encode pilot](../../research/experiments/README.md#run-the-gzip-and-zstandard-encode-pilot)
 provides the evidence and replay paths to extend.
 
+| Document | Contents |
+| --- | --- |
+| [Measurement and publication](methodology.md) | Full matrix, run order, timing boundaries, qualification, metrics, and publication criteria |
+| [Evidence and verification](evidence.md) | Executed checks, prior evidence, reproduction commands, and proposed suite replay bindings |
+| [Implementation review](review.md) | Draft tickets, dependencies, and reconciliation of issues #1–6 |
+
 ## Materialize the corpus
 
 From the repository root, run with Python 3.10 or later. The command regenerates
