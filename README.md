@@ -154,6 +154,8 @@ isobar verify ./results
 
 ## Reproducible evidence
 
+The [reproducible v1 benchmark](benchmarks/reproducible-v1/README.md) defines a locked synthetic corpus and a proposed two-host gzip and Zstandard comparison.
+
 A proposed result bundle:
 
 ```text
