@@ -210,7 +210,7 @@ Open an [issue](https://github.com/zachshallbetter/isobar/issues) describing the
 
 Isobar is intended to be a standalone, vendor-neutral project. Rind and other archive implementations may participate through the same public adapter and testing contracts; none should receive preferential scoring or execution conditions.
 
-The intended license for original code is MIT OR Apache-2.0. Formal license files have not yet been added; this statement records the planned licensing model, not an existing license grant. Third-party code and corpora will retain their own applicable terms.
+Original code is licensed under either of [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option. Third-party code and corpora retain their own applicable terms.
 
 ---
 
