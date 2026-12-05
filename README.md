@@ -6,6 +6,16 @@ An independent, open-source testing framework for lossless compression, codecs, 
 
 > **Project status: pre-alpha.** The trusted local gzip and Zstandard worker and conformance fixtures are available. The broader CLI, benchmark suites and scoring profiles are proposals.
 
+## Try it
+
+There is no installer or package yet. From a clone, with Python 3.10 or later on a POSIX host, run one gzip measurement on a built-in fixture:
+
+```sh
+python3 -B worker/measure.py
+```
+
+See [worker/README.md](worker/README.md) for input files, Zstandard and evidence output, and [conformance/README.md](conformance/README.md) for the conformance suite and its dependencies.
+
 ## Why Isobar?
 
 Compression is a multidimensional engineering problem. Smaller output is useful, but so are fast decoding, predictable memory usage, low energy consumption, interoperability, and reliable recovery. A single number cannot capture every workload.
@@ -109,7 +119,7 @@ Missing or unsupported measurements must be represented explicitly, never silent
 
 The Weissman score combines compression ratio and encoding time relative to a reference:
 
-$$W=\\alpha\\frac{R}{R_0}\\frac{\\log T_0}{\\log T}$$
+$$W=\alpha\frac{R}{R_0}\frac{\log T_0}{\log T}$$
 
 Its numerical value depends on the chosen time unit, and the logarithmic denominator becomes singular at a numeric time of one. Historical compatibility therefore requires an explicit unit, reference, scaling constant and valid domain. Isobar should preserve these limitations in its documentation rather than treat this score as a universal measure.
 
@@ -117,7 +127,7 @@ Its numerical value depends on the chosen time unit, and the logarithmic denomin
 
 A dimensionless weighted geometric mean is one candidate for application-specific scoring:
 
-$$S=100\\prod_{i=1}^{n}q_i^{w_i},\\qquad w_i\\geq0,\\quad\\sum_iw_i=1$$
+$$S=100\prod_{i=1}^{n}q_i^{w_i},\qquad w_i\geq0,\quad\sum_iw_i=1$$
 
 For higher-is-better metrics, $q_i=x_i/x_{i,0}$; for lower-is-better metrics, $q_i=x_{i,0}/x_i$. All included quantities must be finite and strictly positive. The reference configuration scores 100. Missing required measurements make a profile unavailable unless its versioned specification explicitly defines another policy.
 
@@ -175,7 +185,7 @@ A verification command should distinguish schema validation, checksum verificati
 
 ## Roadmap
 
-- [ ] **M0 — Foundations:** audit existing tools, define specifications, threat model, result schema and conformance fixtures.
+- [ ] **M0 — Foundations:** audit existing tools, define specifications, threat model, result schema and conformance fixtures. In progress: the tool audit ([research/existing-tools.md](research/existing-tools.md)), specifications [IBS-0001 to IBS-0004](specifications/), result schemas ([schemas/](schemas/)) and conformance vectors ([conformance/](conformance/)) are in the repository; the threat model is not yet a separate document.
 - [ ] **M1 — Vertical slice:** working CLI, isolated workers, pinned reference codecs, deterministic corpus fixtures, timing, size and exact round-trip validation.
 - [ ] **M2 — Measurement:** repeated trials, uncertainty, environment capture, reproducibility and memory instrumentation.
 - [ ] **M3 — Scoring:** historical Weissman compatibility, normalized profiles, Pareto analysis and independent score verification.
@@ -208,7 +218,7 @@ Open an [issue](https://github.com/zachshallbetter/isobar/issues) describing the
 
 ## Independence and licensing
 
-Isobar is intended to be a standalone, vendor-neutral project. Rind and other archive implementations may participate through the same public adapter and testing contracts; none should receive preferential scoring or execution conditions.
+Isobar is intended to be a standalone, vendor-neutral project. Any archive implementation may participate through the same public adapter and testing contracts; none should receive preferential scoring or execution conditions.
 
 Original code is licensed under either of [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option. Third-party code and corpora retain their own applicable terms.
 
