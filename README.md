@@ -88,7 +88,7 @@ The specification will define:
 - Raw trials, aggregate ratios computed from total bytes, distributions, uncertainty and explicit workload weighting.
 - Versioned corpus manifests, content hashes, provenance, redistribution rights and training/evaluation separation.
 
-Missing or unsupported measurements must be represented explicitly, never silently replaced with zero. Failed runs must remain visible. Comparability and uncertainty rules must precede ranking.
+Missing or unsupported measurements must be represented explicitly, never silently replaced with zero. Local worker qualification and structured evidence share the bounded elapsed-counter rule; see the [worker contract](worker/README.md). Failed runs must remain visible. Comparability and uncertainty rules must precede ranking.
 
 ## Metrics and scoring
 
