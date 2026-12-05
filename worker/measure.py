@@ -20,6 +20,7 @@ if not __package__:
 
 from worker.artifact import MAX_DECODED_BYTES, decode_gzip
 from worker.zstandard import Zstandard
+from worker.qualification import MAX_COUNTER, interval_error, interval_status
 
 
 MAX_INPUT_BYTES = MAX_DECODED_BYTES
@@ -27,7 +28,6 @@ MAX_REPORT_BYTES = 4096
 DEFAULT_INPUT = b"Isobar single-invocation fixture\n"
 UNQUALIFIED_EXIT = 3
 SCHEMA_VERSION = "0.1-experimental"
-MAX_COUNTER = (1 << 53) - 1
 
 
 @dataclass(frozen=True)
@@ -41,11 +41,7 @@ class Trial:
 
     @property
     def status(self):
-        if self.elapsed_ns < 0:
-            return "error"
-        if self.elapsed_ns == 0:
-            return "resolution_limited"
-        return "ok"
+        return interval_status(self.elapsed_ns)
 
     @property
     def qualified(self):
@@ -97,9 +93,7 @@ def evidence_records(result, run_id, phase, config_id="gzip-6"):
     if trial is None:
         observation["reason"] = result.reason or "worker_timeout"
     elif trial.status == "error":
-        observation["reason"] = "clock_regressed"
-    elif trial.elapsed_ns > MAX_COUNTER:
-        observation.update(status="error", reason="elapsed_out_of_range")
+        observation.update(status="error", reason=interval_error(trial.elapsed_ns))
     elif trial.validation == "decode_error":
         observation.update(status="error", reason="decode_failed")
     else:
