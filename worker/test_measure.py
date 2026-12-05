@@ -111,6 +111,34 @@ class WorkerTests(unittest.TestCase):
                     self.assertIn("sequence=1 invocation_count=1", result.report())
                     self.assertEqual(list(Path(scratch).iterdir()), [])
 
+    def test_counter_bounds_agree_between_worker_and_evidence(self):
+        for elapsed, expected_status, reason, exit_code in (
+            (measure.MAX_COUNTER, "ok", None, 0),
+            (measure.MAX_COUNTER + 1, "error", "elapsed_out_of_range", measure.UNQUALIFIED_EXIT),
+            (0, "resolution_limited", "clock_interval_zero", measure.UNQUALIFIED_EXIT),
+            (-1, "error", "clock_regressed", measure.UNQUALIFIED_EXIT),
+        ):
+            with self.subTest(elapsed=elapsed):
+                report = json.dumps([elapsed, 0, 20, "verified"])
+                command = [sys.executable, "-c", f"print({report!r}); raise SystemExit({exit_code})"]
+                result = measure.run_worker(command, b"", timeout=5)
+                self.assertEqual(result.qualified, exit_code == 0)
+                self.assertEqual(result.status, expected_status)
+                self.assertEqual(result.trial.elapsed_ns, elapsed)
+                observation = next(measure.evidence_records(result, "boundary", "measurement"))
+                self.assertEqual(observation["status"], expected_status)
+                self.assertEqual(observation.get("reason"), reason)
+                if expected_status == "error":
+                    self.assertNotIn("elapsed_ns", observation)
+
+    def test_overrange_success_claim_and_noninteger_report_are_rejected(self):
+        for elapsed in (measure.MAX_COUNTER + 1, True, 1.0):
+            with self.subTest(elapsed=elapsed):
+                report = json.dumps([elapsed, 0, 20, "verified"])
+                result = measure.run_worker([sys.executable, "-c", f"print({report!r})"], b"", timeout=5)
+                self.assertFalse(result.qualified)
+                self.assertIn("invalid_worker_report", result.report())
+
     def test_worker_retains_measurement_for_completed_mismatch(self):
         report = json.dumps([5, 0, 20, "mismatch"])
         statement = f"print({report!r}); raise SystemExit({measure.UNQUALIFIED_EXIT})"
