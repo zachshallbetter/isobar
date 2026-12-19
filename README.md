@@ -1,8 +1,6 @@
 # Isobar
 
-**Different algorithms. Equal conditions.**
-
-An independent, open-source testing framework for lossless compression, codecs, archive formats, and their implementations.
+**Compare lossless compression implementations under equal conditions.** Isobar is an open-source testing framework for codecs, archive formats, and their implementations.
 
 > **Project status: pre-alpha.** The trusted local gzip and Zstandard worker and conformance fixtures are available. The broader CLI, benchmark suites and scoring profiles are proposals.
 
